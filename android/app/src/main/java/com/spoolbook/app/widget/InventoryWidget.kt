@@ -83,34 +83,43 @@ class InventoryWidget : GlanceAppWidget() {
         context: Context,
         id: GlanceId,
     ) {
-        val app = context.applicationContext as SpoolbookApp
-        val snapshot = app.container.repository.snapshot()
-        val ledgers: Map<String, SpoolLedger> = buildLedgers(snapshot.spools, snapshot.prints, snapshot.adjustments)
-        val summary = buildWidgetSummary(snapshot.spools, ledgers)
-        provideContent {
-            // Collect inside the Glance composition so an explicit in-app theme
-            // or system change recolours the live widget session without a restart.
-            val themeMode by app.container.themePreferences.theme
-                .collectAsState()
-            val systemDark by app.systemDark.collectAsState()
-            val languageMode by app.container.languagePreferences.language
-                .collectAsState()
-            val systemLanguage by app.systemLanguage.collectAsState()
-            val palette = widgetPalette(themeMode.resolve(systemDark))
-            val language = if (languageMode == com.spoolbook.app.settings.AppLanguage.SYSTEM) systemLanguage else languageMode
-            val localizedContext =
-                remember(language) {
-                    val configuration = android.content.res.Configuration(context.resources.configuration)
-                    configuration.setLocale(Locale.forLanguageTag(language.languageTag ?: "en"))
-                    context.createConfigurationContext(configuration)
-                }
-            // Glance has its own context. Keep plural resources on the same widget locale.
-            CompositionLocalProvider(
-                LocalContext provides localizedContext,
-                LocalResources provides localizedContext.resources,
-            ) {
-                WidgetContent(summary, palette)
+        provideSpoolbookWidgetContent(context) { summary, palette ->
+            WidgetContent(summary, palette)
+        }
+    }
+}
+
+internal suspend fun GlanceAppWidget.provideSpoolbookWidgetContent(
+    context: Context,
+    content: @Composable (WidgetSummary, WidgetPalette) -> Unit,
+) {
+    val app = context.applicationContext as SpoolbookApp
+    val snapshot = app.container.repository.snapshot()
+    val ledgers: Map<String, SpoolLedger> = buildLedgers(snapshot.spools, snapshot.prints, snapshot.adjustments)
+    val summary = buildWidgetSummary(snapshot.spools, ledgers)
+    provideContent {
+        // Collect inside the Glance composition so an explicit in-app theme
+        // or system change recolours the live widget session without a restart.
+        val themeMode by app.container.themePreferences.theme
+            .collectAsState()
+        val systemDark by app.systemDark.collectAsState()
+        val languageMode by app.container.languagePreferences.language
+            .collectAsState()
+        val systemLanguage by app.systemLanguage.collectAsState()
+        val palette = widgetPalette(themeMode.resolve(systemDark))
+        val language = if (languageMode == com.spoolbook.app.settings.AppLanguage.SYSTEM) systemLanguage else languageMode
+        val localizedContext =
+            remember(language) {
+                val configuration = android.content.res.Configuration(context.resources.configuration)
+                configuration.setLocale(Locale.forLanguageTag(language.languageTag ?: "en"))
+                context.createConfigurationContext(configuration)
             }
+        // Glance has its own context. Keep plural resources on the same widget locale.
+        CompositionLocalProvider(
+            LocalContext provides localizedContext,
+            LocalResources provides localizedContext.resources,
+        ) {
+            content(summary, palette)
         }
     }
 }
@@ -120,7 +129,7 @@ class InventoryWidget : GlanceAppWidget() {
  * rim. The drawable owns the contour, so the matching radius only clips content
  * and keeps launchers with outline-based widget masks consistent.
  */
-private fun GlanceModifier.glacierGlass(
+internal fun GlanceModifier.glacierGlass(
     compact: Boolean,
     palette: WidgetPalette,
 ): GlanceModifier =
@@ -128,7 +137,7 @@ private fun GlanceModifier.glacierGlass(
         ImageProvider(if (compact) palette.compactSurface else palette.boardSurface),
     ).cornerRadius(if (compact) 18.dp else 20.dp)
 
-private fun GlanceModifier.cobaltGlass(palette: WidgetPalette): GlanceModifier =
+internal fun GlanceModifier.cobaltGlass(palette: WidgetPalette): GlanceModifier =
     background(ImageProvider(palette.actionSurface))
         .cornerRadius(9.dp)
 
@@ -665,7 +674,7 @@ private fun SpoolRow(
  * filament colors get a subtle outer rim so they stay visible on the ink surface.
  */
 @Composable
-private fun SwatchDot(
+internal fun SwatchDot(
     color: Color,
     showRim: Boolean,
     palette: WidgetPalette,
@@ -698,7 +707,7 @@ private fun SwatchDot(
     }
 }
 
-private fun openSpoolAction(
+internal fun openSpoolAction(
     context: Context,
     spoolId: String,
 ): Action =
@@ -708,13 +717,13 @@ private fun openSpoolAction(
             .putExtra(WidgetIntents.EXTRA_WIDGET_SPOOL_ID, spoolId),
     )
 
-private fun openInventoryAction(context: Context): Action =
+internal fun openInventoryAction(context: Context): Action =
     actionStartActivity(
         Intent(context, MainActivity::class.java)
             .putExtra(WidgetIntents.EXTRA_WIDGET_ACTION, WidgetIntents.ACTION_OPEN_INVENTORY),
     )
 
-private fun logSpoolAction(
+internal fun logSpoolAction(
     context: Context,
     spoolId: String,
 ): Action =

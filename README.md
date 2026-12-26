@@ -6,12 +6,13 @@
 
 **A private, local-first filament inventory, print-usage ledger and glass home-screen widget.**
 
+[![Get it on Google Play](https://img.shields.io/badge/Google%20Play-Download-1c46be?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.spoolbook.app)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2556d8)](LICENSE)
-[![Android: 8.0+](https://img.shields.io/badge/Android-8.0%2B-1c46be)](android/README.md)
+[![Android: 8.0+](https://img.shields.io/badge/Android-8.0%2B-1c46be)](https://play.google.com/store/apps/details?id=com.spoolbook.app)
 [![PWA: offline capable](https://img.shields.io/badge/PWA-offline%20capable-167247)](src/pwa.ts)
 [![No account or analytics](https://img.shields.io/badge/privacy-local--first-4e5b6f)](#private-by-design)
 
-[Android app](android/README.md) · [Light widget gallery](docs/screenshots/widget-sizes.png) · [Dark widget gallery](docs/screenshots/widget-dark-sizes.png) · [Privacy](docs/privacy.md) · [Publishing kit](store/README.md)
+[Download on Google Play](https://play.google.com/store/apps/details?id=com.spoolbook.app) · [Android guide](android/README.md) · [Light widget gallery](docs/screenshots/widget-sizes.png) · [Dark widget gallery](docs/screenshots/widget-dark-sizes.png) · [Privacy](docs/privacy.md) · [Publishing kit](store/README.md)
 
 </div>
 
@@ -79,11 +80,13 @@ Spoolbook is open source under the [MIT License](LICENSE). The PWA and Android a
 
 ### Native Android
 
+Download Spoolbook for Android on **[Google Play](https://play.google.com/store/apps/details?id=com.spoolbook.app)**.
+
 The standalone Gradle project in [`android/`](android/README.md) uses Kotlin, Material 3, Navigation Compose, Room, Glance and WorkManager. It targets Android 8.0+ (minimum API 26), compiles against API 36, and is not a WebView wrapper.
 
 - Browse the [light](docs/screenshots/widget-sizes.png) and [dark](docs/screenshots/widget-dark-sizes.png) widget galleries and the [Settings screen](docs/screenshots/settings-dark.png).
 - Read architecture, local build steps and manual verification in [android/README.md](android/README.md).
-- A Play Store listing is being prepared; the copy, artwork, privacy page and operator checklist are in [store/README.md](store/README.md). A public Play link will be added only after it exists.
+- Store listing copy, artwork, privacy page and operator checklist are in [store/README.md](store/README.md).
 
 Build an installable debug APK with JDK 17 and Android SDK 36:
 

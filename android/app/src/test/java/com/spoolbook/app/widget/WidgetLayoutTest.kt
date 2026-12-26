@@ -33,4 +33,14 @@ class WidgetLayoutTest {
         assertEquals(WidgetLayoutKind.COMPACT, widgetLayoutFor(229f, 149f))
         assertEquals(WidgetLayoutKind.NARROW_TALL, widgetLayoutFor(229f, 150f))
     }
+
+    @Test
+    fun compactStripAdaptsToNarrowAndStandardWidths() {
+        val narrow = compactStripSpecFor(110f)
+        val edge = compactStripSpecFor(144f)
+        val standard = compactStripSpecFor(145f)
+        assertEquals(false, narrow.showPercent)
+        assertEquals(false, edge.showPercent)
+        assertEquals(true, standard.showPercent)
+    }
 }

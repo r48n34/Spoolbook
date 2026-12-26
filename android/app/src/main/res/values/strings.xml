@@ -3,6 +3,8 @@
     <string name="app_name">Spoolbook</string>
     <string name="widget_name">Spoolbook spools</string>
     <string name="widget_description">Your active spools at a glance. Tap a spool for its page or tap + to log a print. Resize for five layouts.</string>
+    <string name="widget_compact_name">Spoolbook compact</string>
+    <string name="widget_compact_description">Your most urgent active spool in a 2×1 strip. Tap the spool to open it or + to log a print.</string>
     <string name="settings_title">Settings</string>
     <string name="open_settings">Open settings</string>
     <string name="back">Back</string>

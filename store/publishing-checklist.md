@@ -13,7 +13,7 @@ python store/tools/check_localization.py
 
 - Read [the English listing](play-listing.md), [localized listings](play-listing-localized.md), [privacy policy](../docs/privacy.html) and [release notes](../CHANGELOG.md).
 - Confirm no keystore, passwords, local SDK paths, private inventory backups or personal data are staged.
-- Confirm the release version in `android/app/build.gradle.kts` is `versionName = "1.3.0"` and `versionCode = 4`.
+- Confirm the release version in `android/app/build.gradle.kts` is `versionName = "1.3.1"` and `versionCode = 5`.
 - Confirm the repository license and attribution are acceptable to you.
 
 ## 2. Verify privacy hosting before Play submission
@@ -50,7 +50,7 @@ The checked-in release build type has no production signing configuration. Never
 
 1. Create or obtain your upload keystore outside this repository, for example in your user profile. Back it up securely. Enrolling in Play App Signing is recommended for a new app.
 2. In Android Studio, choose **Android App Bundle**, select the `release` build type and the `app` module, sign with the upload key, and save output outside `android/app/build/` if you want to keep a copy.
-3. Confirm the signed bundle uses application ID `com.spoolbook.app`, version code `4`, version name `1.3.0`, targets SDK 36, minSdk 26, includes all 4 locales (`enableSplit = false`), keeps 16 KB ELF page alignment (`0x4000`) on `arm64-v8a` / `x86_64`, and omits `INTERNET`, `FOREGROUND_SERVICE` and storage permissions. Keep the release non-minified unless you add and test R8 rules.
+3. Confirm the signed bundle uses application ID `com.spoolbook.app`, version code `5`, version name `1.3.1`, targets SDK 36, minSdk 26, includes all 4 locales (`enableSplit = false`), keeps 16 KB ELF page alignment (`0x4000`) on `arm64-v8a` / `x86_64`, has R8 shrinking/obfuscation enabled (`isMinifyEnabled = true`, `isShrinkResources = true`), and omits `INTERNET`, `FOREGROUND_SERVICE` and storage permissions.
 4. Build a separate signed universal APK for GitHub Releases only if you want direct sideloading. The Play Console upload is the signed AAB.
 5. Install the signed APK on a clean emulator or device. Test launch, adding a spool (labels + color picker), single & AMS multi-color prints, Analysis dashboard, JSON & CSV export/import, light/dark/system, all 4 languages, both widget themes and a widget tap. Confirm no private test data leaks into the build or release notes.
 

@@ -52,6 +52,7 @@ object WidgetRefresh {
         updateMutex.withLock {
             if (request != latestRequest.get()) return
             InventoryWidget().updateAll(context.applicationContext)
+            CompactInventoryWidget().updateAll(context.applicationContext)
         }
     }
 }

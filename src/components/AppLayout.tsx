@@ -10,6 +10,7 @@ import {
 import { useEffect } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 
+import { AndroidAppBanner } from "./AndroidAppBanner";
 import { BrandMark } from "./BrandMark";
 
 const LINKS = [
@@ -80,11 +81,14 @@ export function AppLayout() {
                 </NavLink>
             </header>
 
-            <main className="main-shell">
-                <div className="main-inner">
-                    <Outlet />
-                </div>
-            </main>
+            <div className="content-shell">
+                <AndroidAppBanner />
+                <main className="main-shell">
+                    <div className="main-inner">
+                        <Outlet />
+                    </div>
+                </main>
+            </div>
 
             <nav className="mobile-dock" aria-label="Main navigation">
                 {LINKS.map(({ to, label, icon: Icon }) => {

@@ -3,6 +3,8 @@
     <string name="app_name">Spoolbook</string>
     <string name="widget_name">Spoolbook 线材</string>
     <string name="widget_description">一眼掌握使用中的线材。点按线材打开页面，或点 + 记录打印。可调整大小以使用五种布局。</string>
+    <string name="widget_compact_name">Spoolbook 精简线材</string>
+    <string name="widget_compact_description">以 2×1 精简条显示最紧急的使用中线材。点按线材打开页面，或点 + 记录打印。</string>
     <string name="settings_title">设置</string>
     <string name="open_settings">打开设置</string>
     <string name="back">返回</string>

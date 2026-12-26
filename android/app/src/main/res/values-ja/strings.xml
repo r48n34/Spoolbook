@@ -3,6 +3,8 @@
     <string name="app_name">Spoolbook</string>
     <string name="widget_name">Spoolbook のスプール</string>
     <string name="widget_description">使用中のスプールをひと目で確認。スプールをタップして詳細を開き、+ で印刷を記録します。サイズを変えて 5 種類のレイアウトを利用できます。</string>
+    <string name="widget_compact_name">Spoolbook コンパクト</string>
+    <string name="widget_compact_description">最も急ぎの使用中スプールを 2×1 のスリム表示で確認。スプールをタップして詳細を開き、+ で印刷を記録します。</string>
     <string name="settings_title">設定</string>
     <string name="open_settings">設定を開く</string>
     <string name="back">戻る</string>
